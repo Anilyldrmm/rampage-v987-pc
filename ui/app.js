@@ -146,7 +146,7 @@ function dropWheel() {
 async function onConnected(rest) {
   const [addr, p, name] = split(rest, 3);
   props = p;
-  wheelName = name || "Direksiyon";
+  wheelName = (name || "").trim() || "Direksiyon";
   const w = (lastWheel = new Wheel(async (b) => tell("w " + hexOf(b))));
   pending = w;
   linkNote = "Ayarlar okunuyor";

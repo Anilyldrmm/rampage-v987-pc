@@ -2,7 +2,8 @@
 // Bluetooth adından çizime. İlk eşleşen geçerli; look kasanın rengini, mark Rampage amblemini belirler.
 const MODELS = [
   { name: /^FFB WHEEL (PACE )?V987$/i, body: "v987", mark: true },
-  { name: /^FFB WHEEL (GT987|RYUNIX XR1)$/i, body: "v987", look: "plain" },
+  { name: /^FFB WHEEL GT987$/i, body: "v987", look: "plain" },
+  { name: /^FFB WHEEL RYUNIX XR1$/i, body: "v987", look: "plain grey" },
   { name: /^FFB WHEEL PCYES W270$/i, body: "v987", look: "plain silver" },
   { name: /^FFB WHEEL RWF 1080RS$/i, body: "v987", look: "silver" },
   { name: /^FFB WHEEL KALKANG500$/i, body: "g500" },

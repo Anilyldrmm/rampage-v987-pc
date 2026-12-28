@@ -144,6 +144,7 @@ input[type=range]:disabled { opacity: .45; }
 .body .shine.wide { stroke-width: 18; }
 .body .top12 { fill: #e02a2f; }
 .body.blue .top12 { fill: #2f55e8; }
+.body.grey .top12 { fill: #c9c9ce; }
 .body .plate { fill: url(#g-plate); fill-rule: evenodd; stroke: #4a4a4e; stroke-width: .8; }
 .body .plate.silver, .body.silver .plate { fill: url(#g-silver); stroke: #d0d0d4; }
 .body .bolt { fill: #1b1b1d; stroke: #55555a; stroke-width: .8; }

@@ -13,7 +13,7 @@ Rampage V987 PACE direksiyonunun telefondaki **Racing Wheel** ayar uygulamasın�
 - **Tuşlar:** Direksiyondaki tuşlara başka bir tuş, klavye tuşu veya fare tıklaması atar.
 - **Pedallar:** Gaz, fren ve debriyajın tepki eğrisini değiştirir.
 - **Test:** Direksiyon açısını, pedalları, vitesi ve bastığın tuşları canlı gösterir.
-- **Modele göre çizim:** Bağladığın direksiyonun kendi çizimi ve tuş yerleri görünür. V987, GT987, W270, XR1, 1080RS, G500, MWH-RSX, V995, PXN V10 ve V99 çizimleri var. Diğer modeller V987 çizimiyle açılır.
+- **Modele göre çizim:** Bağladığın direksiyonun çizimi görünür. V987, GT987, W270, XR1, 1080RS, G500, MWH-RSX, V995, PXN V10 ve V99 ürün fotoğraflarına bakılarak çizildi. Diğer modeller V987 çizimiyle açılır. Gerçek cihazda yalnızca V987 PACE denendi.
 
 ## Gerekenler
 
