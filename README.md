@@ -18,10 +18,19 @@ Rampage V987 PACE direksiyonunun telefondaki **Racing Wheel** ayar uygulamasın�
 
 - Windows 10 veya 11 (64 bit)
 - Bluetooth 4.0 veya üstü (Bluetooth Low Energy destekli)
-- Rampage V987 PACE direksiyon
+- Rampage V987 PACE veya aşağıdaki [uyumlu modellerden](#hangi-direksiyonlarla-çalışır) biri
 - Microsoft Edge WebView2 Runtime. Windows 11'de hazır gelir. Program açılmazsa [Microsoft'un sayfasından](https://developer.microsoft.com/microsoft-edge/webview2/) kur.
 
-Program yalnızca V987 PACE ile denendi.
+## Hangi direksiyonlarla çalışır
+
+| Model | Durum |
+| --- | --- |
+| Rampage V987 PACE | Denendi, çalışıyor |
+| Bluetooth adı `FFB WHEEL` ile başlayanlar: V980, V981, V983, V985, V987, V1500, GT987, X5, GX, PCYES W270, RYUNIX XR1, NITRO 3-BT ve benzerleri | Telefon uygulamasında aynı bağlantı kodunu kullanır, çalışması beklenir ama denenmedi |
+| PXN V10, PXN V99, FORCE V995 | Telefon uygulamasında aynı bağlantı kodunu kullanır, çalışması beklenir ama denenmedi |
+| PXN V12, V12 Lite, VD6, VD10 ve `DD WHEEL` modelleri | Çalışmaz, farklı bir bağlantı kodu kullanır |
+
+Denenmemiş bir modelde programı kullandıysan sonucu [Issues](https://github.com/Anilyldrmm/rampage-v987-pc/issues) sayfasına yazabilirsin.
 
 ## Kullanım
 
@@ -57,7 +66,7 @@ Hayır. Oyunların direksiyonu tanıması için bu programa gerek yok. Program y
 
 ## English
 
-Unofficial Windows PC port of the **Racing Wheel** mobile app for the **Rampage V987 PACE** force feedback steering wheel. Change rotation angle, force feedback, button mapping and pedal curves from your PC, load game presets, and test every input live. **Your PC must have Bluetooth (BLE) turned on**, because settings are sent over Bluetooth, not USB. The interface is in Turkish. [Download RampageV987PC.exe](https://github.com/Anilyldrmm/rampage-v987-pc/releases/latest/download/RampageV987PC.exe).
+Unofficial Windows PC port of the **Racing Wheel** mobile app for the **Rampage V987 PACE** force feedback steering wheel. Change rotation angle, force feedback, button mapping and pedal curves from your PC, load game presets, and test every input live. Other `FFB WHEEL` models, the PXN V10 and the PXN V99 use the same connection code in the mobile app and are expected to work, but only the V987 PACE has been tested. **Your PC must have Bluetooth (BLE) turned on**, because settings are sent over Bluetooth, not USB. The interface is in Turkish. [Download RampageV987PC.exe](https://github.com/Anilyldrmm/rampage-v987-pc/releases/latest/download/RampageV987PC.exe).
 
 ## Kaynaktan derleme
 

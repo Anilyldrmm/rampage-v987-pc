@@ -126,7 +126,8 @@ function backup() {
 }
 
 // ---------- Bağlantı ----------
-const isWheel = (name) => /^(ffb|pxn|rampage)/i.test(name || "");
+// PXN V12, VD6, VD10 ve DD WHEEL başka protokol kullanır, onlara kendiliğinden bağlanma.
+const isWheel = (name) => /^(ffb wheel|(ffb w force v995 pc|pxn-v10|pxn-v99)$)/i.test(name || "");
 const hexOf = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 function scan() { link = "scan"; linkNote = ""; tell("scan"); renderLink(); }
 function connect(addr) {
