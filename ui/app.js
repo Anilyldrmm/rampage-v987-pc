@@ -49,7 +49,7 @@ const ICONS = {
 };
 
 // ---------- Durum ----------
-let data = { surum: 1, own: [], backups: {}, last: null, sent: null };
+let data = { surum: 1, own: [], backups: {}, last: null, model: null, sent: null };
 let link = "start"; // start, scan, connecting, on, off, idle
 let linkNote = "", nearby = new Map(), retryAt = 0;
 let wheel = null, pending = null, wheelName = "", props = "", lastWheel = null;
@@ -158,6 +158,7 @@ async function onConnected(rest) {
     wheel = w;
     link = "on";
     data.last = addr;
+    data.model = wheelName;
     save();
     backup();
     say(wheelName + " bağlandı", "ok");
@@ -323,7 +324,7 @@ function renderDevices() {
 }
 $("about").onclick = () => {
   const d = $("dialog");
-  d.replaceChildren(h("h2", {}, "Rampage V987 PC 2.1"), h("p", {}, "PXN tabanlı Bluetooth direksiyonlar için bağımsız ayar uygulaması. Rampage V987 ile denendi. PXN, Rampage veya oyun yapımcılarıyla bir bağı yoktur."),
+  d.replaceChildren(h("h2", {}, "Rampage V987 PC 2.2 (Unofficial)"), h("p", {}, "PXN tabanlı Bluetooth direksiyonlar için bağımsız ayar uygulaması. Rampage V987 ile denendi. PXN, Rampage veya oyun yapımcılarıyla bir bağı yoktur."),
     h("p", {}, "Profillerin, exe dosyasının yanındaki DireksiyonPC-profiller.json dosyasında durur. Başka bilgisayara geçerken ikisini birlikte kopyala."),
     h("p", {}, "Microsoft Edge WebView2 bileşenini içerir, © Microsoft Corporation. Oyun adları ve kapakları sahiplerine aittir."),
     h("div", { className: "actions" }, button("Kapat", () => d.close())));
@@ -488,54 +489,45 @@ function dial(value, commit) {
 }
 
 // ---------- Direksiyon şeması ----------
-// Ölçüler Rampage V987'nin önden fotoğrafından: 375 birim genişlik, dönme merkezi 187.5, 187.5.
-const SHAPE = {
-  rim: "M187.5 10.5C199 10.5 210.6 11.2 222 13.5C233.4 15.8 244.3 19.2 256 24.5C267.7 29.8 281.2 37.6 292 45C302.8 52.4 311.8 59.3 321 69C330.2 78.7 339.8 91.3 347 103C354.2 114.7 359.8 127.2 364 139C368.2 150.8 370.9 163 372.5 174C374.1 185 374.2 194.3 373.5 205C372.8 215.7 370.8 227.7 368 238C365.2 248.3 361.2 258.2 357 267C352.8 275.8 348.5 283.2 343 291C337.5 298.8 331.2 306.7 324 314C316.8 321.3 308.3 329.2 300 335C291.7 340.8 284 345.2 274 349C264 352.8 254.4 356 240 358C225.6 360 205 361 187.5 361C170 361 149.4 360 135 358C120.6 356 111 352.8 101 349C91 345.2 83.3 340.8 75 335C66.7 329.2 58.2 321.3 51 314C43.8 306.7 37.5 298.8 32 291C26.5 283.2 22.2 275.8 18 267C13.8 258.2 9.8 248.3 7 238C4.2 227.7 2.2 215.7 1.5 205C0.8 194.3 0.9 185 2.5 174C4.1 163 6.8 150.8 11 139C15.2 127.2 20.8 114.7 28 103C35.2 91.3 44.8 78.7 54 69C63.2 59.3 72.2 52.4 83 45C93.8 37.6 107.3 29.8 119 24.5C130.7 19.2 141.6 15.8 153 13.5C164.4 11.2 176 10.5 187.5 10.5ZM187.5 44.5C198.3 44.5 209.6 45.6 220 48C230.4 50.4 240.3 54.2 250 59C259.7 63.8 271.7 71.2 278 77C284.3 82.8 285 87.7 288 94C291 100.3 292.3 108.8 296 115C299.7 121.2 305.7 125.8 310 131C314.3 136.2 319.5 141.5 322 146C324.5 150.5 325.5 154.2 325 158C324.5 161.8 317.8 164.8 319 169C320.2 173.2 328 177.3 332 183C336 188.7 340.8 196.5 343 203C345.2 209.5 345.3 214.2 345 222C344.7 229.8 343.2 241 341 250C338.8 259 335.2 268.2 332 276C328.8 283.8 327.3 290 322 297C316.7 304 308.5 312.3 300 318C291.5 323.7 278.7 329.4 271 331C263.3 332.6 262.5 328 254 327.5C245.5 327 231.1 327.8 220 328C208.9 328.2 198.3 328.5 187.5 328.5C176.7 328.5 166.1 328.2 155 328C143.9 327.8 129.5 327 121 327.5C112.5 328 111.7 332.6 104 331C96.3 329.4 83.5 323.7 75 318C66.5 312.3 58.3 304 53 297C47.7 290 46.2 283.8 43 276C39.8 268.2 36.2 259 34 250C31.8 241 30.3 229.8 30 222C29.7 214.2 29.8 209.5 32 203C34.2 196.5 39 188.7 43 183C47 177.3 54.8 173.2 56 169C57.2 164.8 50.5 161.8 50 158C49.5 154.2 50.5 150.5 53 146C55.5 141.5 60.7 136.2 65 131C69.3 125.8 75.3 121.2 79 115C82.7 108.8 84 100.3 87 94C90 87.7 90.7 82.8 97 77C103.3 71.2 115.3 63.8 125 59C134.7 54.2 144.6 50.4 155 48C165.4 45.6 176.7 44.5 187.5 44.5Z",
-  grip: "M292 45C296.8 49 311.8 59.3 321 69C330.2 78.7 339.8 91.3 347 103C354.2 114.7 359.8 127.2 364 139C368.2 150.8 370.9 163 372.5 174C374.1 185 374.2 194.3 373.5 205C372.8 215.7 370.8 227.7 368 238C365.2 248.3 361.2 258.2 357 267C352.8 275.8 345.3 287 343 291L322 297C323.7 293.5 328.8 283.8 332 276C335.2 268.2 338.8 259 341 250C343.2 241 344.7 229.8 345 222C345.3 214.2 345.2 209.5 343 203C340.8 196.5 336 188.7 332 183C328 177.3 320.2 173.2 319 169C317.8 164.8 324.5 161.8 325 158C325.5 154.2 324.5 150.5 322 146C319.5 141.5 314.3 136.2 310 131C305.7 125.8 299.7 121.2 296 115C292.3 108.8 291 100.3 288 94C285 87.7 279.7 79.8 278 77ZM83 45C78.2 49 63.2 59.3 54 69C44.8 78.7 35.2 91.3 28 103C20.8 114.7 15.2 127.2 11 139C6.8 150.8 4.1 163 2.5 174C0.9 185 0.8 194.3 1.5 205C2.2 215.7 4.2 227.7 7 238C9.8 248.3 13.8 258.2 18 267C22.2 275.8 29.7 287 32 291L53 297C51.3 293.5 46.2 283.8 43 276C39.8 268.2 36.2 259 34 250C31.8 241 30.3 229.8 30 222C29.7 214.2 29.8 209.5 32 203C34.2 196.5 39 188.7 43 183C47 177.3 54.8 173.2 56 169C57.2 164.8 50.5 161.8 50 158C49.5 154.2 50.5 150.5 53 146C55.5 141.5 60.7 136.2 65 131C69.3 125.8 75.3 121.2 79 115C82.7 108.8 84 100.3 87 94C90 87.7 95.3 79.8 97 77Z",
-  mid: "M187.5 27.5C198.7 27.5 210.1 28.4 221 30.8C231.9 33.1 242.3 36.7 253 41.8C263.7 46.8 276.4 54.4 285 61C293.6 67.6 298.4 73.5 304.5 81.5C310.6 89.5 315.1 98.8 321.5 109C327.9 119.2 336.9 126.7 343 142.5C349.1 158.3 357.2 184.7 358.2 204C359.2 223.3 354.9 241.6 349 258.5C343.1 275.4 331.2 294.2 323 305.5C314.8 316.8 308.4 320.8 300 326.5C291.6 332.2 284.2 337.2 272.5 340C260.8 342.8 244.2 342.2 230 343C215.8 343.8 201.7 344.8 187.5 344.8C173.3 344.8 159.2 343.8 145 343C130.8 342.2 114.2 342.8 102.5 340C90.8 337.2 83.4 332.2 75 326.5C66.6 320.8 60.2 316.8 52 305.5C43.8 294.2 31.9 275.4 26 258.5C20.1 241.6 15.8 223.3 16.8 204C17.8 184.7 25.9 158.3 32 142.5C38.1 126.7 47.1 119.2 53.5 109C59.9 98.8 64.4 89.5 70.5 81.5C76.6 73.5 81.4 67.6 90 61C98.6 54.4 111.3 46.8 122 41.8C132.7 36.7 143.1 33.1 154 30.8C164.9 28.4 176.3 27.5 187.5 27.5Z",
-  plate: "M62 170.5Q90 167 122 165L253 165Q285 167 313 170.5C315.7 172.2 324.3 176.1 329 181C333.7 185.9 338.3 193.2 341 200C343.7 206.8 345 213.7 345 222C345 230.3 343.2 241 341 250C338.8 259 335.2 268.2 332 276C328.8 283.8 327.3 290 322 297C316.7 304 308.5 312.2 300 318C291.5 323.8 275.8 329.2 271 331.5L231 288.5Q227 284.5 221 284.5L154 284.5Q148 284.5 144 288.5L104 331.5C99.2 329.2 83.5 323.8 75 318C66.5 312.2 58.3 304 53 297C47.7 290 46.2 283.8 43 276C39.8 268.2 36.2 259 34 250C31.8 241 30 230.3 30 222C30 213.7 31.3 206.8 34 200C36.7 193.2 41.3 185.9 46 181C50.7 176.1 59.3 172.2 62 170.5ZM54 224Q69 220.5 86 221L138 226L144 257Q137 260 131 267L100 304Q94 312.5 86 307.5C68 297 50 272 45.5 238Q44.5 226.5 54 224ZM321 224Q306 220.5 289 221L237 226L231 257Q238 260 244 267L275 304Q281 312.5 289 307.5C307 297 325 272 329.5 238Q330.5 226.5 321 224Z",
-  pods: "M89 222L135 226.5L141 243.5L95 240Q92 239.7 90 237.5L87 234Q86 232.8 86 231L86 225Q86 221.7 89 222ZM286 222L240 226.5L234 243.5L280 240Q283 239.7 285 237.5L288 234Q289 232.8 289 231L289 225Q289 221.7 286 222Z",
-  hub: "M148 123.5L227 123.5Q234 123.5 237.5 129L254 155Q257 160 256 166L237 240Q234 252 226 257Q212 264.5 187.5 265.5Q163 264.5 149 257Q141 252 138 240L119 166Q118 160 121 155L137.5 129Q141 123.5 148 123.5Z",
-  face: "M144 134L231 134L240.5 149Q243 153 242 158L224 224Q222 231.5 214 234Q203 237.5 187.5 237.8Q172 237.5 161 234Q153 231.5 151 224L133 158Q132 153 134.5 149Z",
-  bar: "M150 125.5L225 125.5Q230 125.5 232 130L233 132.5L142 132.5L143 130Q145 125.5 150 125.5Z",
-  paddleL: "M59 172C61 157 64 143 69 132Q73 125 78.5 125.5Q86.5 127 86.5 134C86 142 82 148 82 154Q82 163 86 172ZM58 221L62 240Q66 252 71 258Q74 261.5 80 260L90 255Q93 253 92.5 249L90 221Z",
-  paddleR: "M316 172C314 157 311 143 306 132Q302 125 296.5 125.5Q288.5 127 288.5 134C289 142 293 148 293 154Q293 163 289 172ZM317 221L313 240Q309 252 304 258Q301 261.5 295 260L285 255Q282 253 282.5 249L285 221Z",
-};
-const FACE_KEYS = [[8, 288, 181.5, "Y"], [9, 302, 194.5, "B"], [10, 288, 208, "A"], [11, 274.5, 194.5, "X"]];
-const CROSS = [[4, 0], [5, 90], [6, 180], [7, 270]];
-// Küçük tuşlar: konumu, ardından şemadaki yazısının yeri.
-const SMALL = [[12, 95.5, 229.5, 70, 274, "L1"], [14, 111, 231.5, 88, 274, "L2"], [1, 126, 233.5, 106, 274, "L3"], [2, 249, 233.5, 269, 274, "R3"], [15, 264, 231.5, 287, 274, "R2"], [13, 279.5, 229.5, 305, 274, "R1"],
-  [0, 162.5, 247, 140, 312, "View"], [16, 179, 248.5, 171, 312, "Home"], [17, 196, 248.5, 203, 312, "Share"], [3, 212.5, 247, 235, 312, "Menu"]];
-const PADDLES = [[24, SHAPE.paddleL, 107, "Vites −"], [23, SHAPE.paddleR, 268, "Vites +"]];
 const GEARS = [[27, 30, 24, "1"], [29, 77, 24, "3"], [31, 124, 24, "5"], [28, 30, 136, "2"], [30, 77, 136, "4"], [32, 124, 136, "6"], [33, 171, 136, "R"]];
 const LOOSE = [22, 21, 20, 25, 26];
 // act yoksa tuş yalnızca görünür; Test sayfasında data-k ile yanar.
 function keyGroup(k, act, ...parts) {
   const g = s("g", { class: "key", "data-k": k }, parts);
-  return act ? fill(g, { id: "k-" + k, role: "button", tabindex: 0, "aria-label": KEYS[k], onclick: () => act(k), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(k); } } }, []) : g;
+  return act ? fill(g, { id: "k-" + k, role: "button", tabindex: 0, "aria-label": KEYS[k], onclick: () => act(k), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(k); } } }, [s("title", {}, KEYS[k])]) : g;
 }
 const keyNode = (k, x, y, r, text, act) => keyGroup(k, act, s("circle", { cx: x, cy: y, r }), s("text", { x, y: y + r / 14 }, text));
+const GLYPHS = { 0: "M-3.2-3H.8V.4H-3.200ZM-.8 .400V3H3.200V-.4H.800", 3: "M-3-2.200H3M-3 0H3M-3 2.200H3", 16: "M-3.400 .2L0-3L3.400 .2M-2.300-.4V3H2.300V-.4", 17: "M0 1V-3M-1.600-1.600L0-3.200L1.600-1.600M-3 .6V2.800H3V.6" };
+// Bağlı olan, yoksa en son bağlanan direksiyon. Çizimi olmayan model V987 kasasıyla, amblemsiz görünür.
+const modelName = () => wheelName || data.model || "FFB WHEEL PACE V987";
+const modelOf = () => MODELS.find((m) => m.name.test(modelName()));
 function wheelBody(act, spin) {
-  const p = (cls, d) => s("path", { class: cls, d });
-  const tag = (x, y, w, text) => act && [s("rect", { class: "hit", x: x - w / 2, y: y - 8, width: w, height: 16 }), s("text", { class: "tag", x, y }, text)];
-  return s("g", { class: "body", id: spin ? "spin" : null },
-    PADDLES.map(([k, d, x, t]) => keyGroup(k, act, p("paddle", d), tag(x, 138, 36, t))),
-    p("plate", SHAPE.plate), p("weave", SHAPE.plate), p("rim", SHAPE.rim), p("grip", SHAPE.grip), p("shine wide", SHAPE.mid), p("shine", SHAPE.mid),
-    s("rect", { class: "top12", x: 183.5, y: 10.7, width: 8, height: 33.8 }),
-    p("pod", SHAPE.pods), p("hub", SHAPE.hub), p("face", SHAPE.face), p("bar", SHAPE.bar), s("circle", { class: "badge12", cx: 187.5, cy: 191, r: 28.5 }), p("mark", "M193 181.5C181 178 173 187 175.5 195.5C178 203 190 203 195.5 194C198 189 200 186 203 184C196 186 194 191 191 194.5C187 199 180.5 197 180 191C179.5 185 185 181 193 181.5Z"),
-    s("circle", { class: "well", cx: 88.5, cy: 192.5, r: 18.5 }),
-    CROSS.map(([k, turn]) => keyGroup(k, act, s("path", { transform: `rotate(${turn} 88.5 192.5)`, d: "M83 187V178Q83 175.5 88.5 175.500T94 178V187L88.5 192.500Z" }), s("path", { class: "arrow", transform: `rotate(${turn} 88.5 192.5)`, d: "M88.5 178.500L91 182.500H86Z" }), act && s("path", { class: "hit", transform: `rotate(${turn} 88.5 192.5)`, d: "M88.5 192.500L75 179A19 19 0 0 1 102 179Z" }))),
-    FACE_KEYS.map(([k, x, y, t]) => keyNode(k, x, y, 7.2, t, act)),
-    SMALL.map(([k, x, y, tx, ty, t]) => keyGroup(k, act, s("circle", { cx: x, cy: y, r: 6 }), act && s("path", { class: "lead", d: `M${x} ${y + 7}L${tx} ${ty - 8}` }), tag(tx, ty, ty > 300 ? 30 : 20, t))),
-    p("glyph", "M179 245L182.5 248H181.500V251H176.500V248H175.500ZM196 245L198.2 247.500H196.600V249.500H195.400V247.500H193.800ZM192.8 249V251.500H199.200V249H198.200V250.500H193.800V249Z"),
-    s("circle", { class: "led", cx: 187.5, cy: 254.5, r: 1.4 }));
+  const model = modelOf() || { body: "v987", look: "plain" }, b = BODIES[model.body];
+  const part = ([cls, a, y, r]) => (y == null ? s("path", { class: cls, d: a }) : s("circle", { class: cls, cx: a, cy: y, r }));
+  const hit = (x, y, w, h) => act && s("rect", { class: "hit", x: x - w / 2, y: y - h / 2, width: w, height: h });
+  const tag = (x, y, w, text) => act && [hit(x, y, w, 16), s("text", { class: "tag", x, y }, text)];
+  const face = (k, x, y, r, t) =>
+    k >= 4 && k <= 7 ? s("path", { class: "arrow", transform: `translate(${x} ${y}) rotate(${(k - 4) * 90})`, d: "M0-3L3 2H-3Z" })
+    : GLYPHS[k] ? s("path", { class: "glyph line", transform: `translate(${x} ${y})`, d: GLYPHS[k] })
+    : s("text", { class: r < 7 ? "mini" : null, x, y: y + r / 14 }, t);
+  return s("g", { class: "body " + (model.look || ""), id: spin ? "spin" : null },
+    b.paddles.map(([k, d, x, y, w, t]) => keyGroup(k, act, part(["paddle", d]), tag(x, y, w, t))),
+    b.parts.map(part),
+    model.mark && s("path", { class: "mark", transform: b.mark, d: "M193 181.5C181 178 173 187 175.5 195.5C178 203 190 203 195.5 194C198 189 200 186 203 184C196 186 194 191 191 194.5C187 199 180.5 197 180 191C179.5 185 185 181 193 181.5Z" }),
+    b.cross && s("g", { transform: `translate(${b.cross[0]} ${b.cross[1]}) scale(${b.cross[2]})` }, s("circle", { class: "well", r: 18.5 }),
+      [4, 5, 6, 7].map((k, i) => keyGroup(k, act, s("path", { transform: `rotate(${i * 90})`, d: "M-5.5-5.5V-14.5Q-5.5-17 0-17T5.5-14.5V-5.5L0 0Z" }), s("path", { class: "arrow", transform: `rotate(${i * 90})`, d: "M0-14L2.5-10H-2.5Z" }), act && s("path", { class: "hit", transform: `rotate(${i * 90})`, d: "M0 0L-13.5-13.5A19 19 0 0 1 13.5-13.5Z" })))),
+    b.keys.map(([k, x, y, r, t]) => keyGroup(k, act, s("circle", { cx: x, cy: y, r }), face(k, x, y, r, t), hit(x, y, 17, 17))),
+    b.tagged && [b.tagged.map(([k, x, y, tx, ty, t]) => keyGroup(k, act, s("circle", { cx: x, cy: y, r: 6 }), act && s("path", { class: "lead", d: `M${x} ${y + 7}L${tx} ${ty - 8}` }), tag(tx, ty, ty > 300 ? 30 : 20, t))),
+      s("path", { class: "glyph", d: "M179 245L182.5 248H181.500V251H176.500V248H175.500ZM196 245L198.2 247.500H196.600V249.500H195.400V247.500H193.800ZM192.8 249V251.500H199.200V249H198.200V250.500H193.800V249Z" })]);
 }
 const wheelArt = () => s("svg", { class: "wheel", viewBox: "0 8 375 355", "aria-hidden": "true" }, wheelBody());
 const gate = (act) => s("svg", { class: "gate", viewBox: "10 4 182 152", role: "group", "aria-label": "Vites kutusu" }, s("path", { d: "M30 24V136M77 24V136M124 24V136M30 80H171V136" }), GEARS.map(([k, x, y, t]) => keyNode(k, x, y, 14, t, act)));
 function board(act) {
+  const wheelKeys = wheelBody(act);
   return h("section", { className: "panel board" },
-    s("svg", { class: "wheel", viewBox: "0 8 375 355", role: "group", "aria-label": "Direksiyon şeması" }, wheelBody(act)),
-    h("div", { className: "under" }, gate(act), h("div", { className: "keysrow" }, LOOSE.map((k) => button(KEYS[k], () => act(k), { id: "k-" + k, className: "pad", "data-k": k })))));
+    s("svg", { class: "wheel", viewBox: "0 8 375 355", role: "group", "aria-label": "Direksiyon şeması" }, wheelKeys),
+    !modelOf() && h("p", { className: "note" }, `${modelName()} için çizim yok. Tuşların yeri seninkinden farklı olabilir, Test sayfasından bakabilirsin.`),
+    h("div", { className: "under" }, gate(act), h("div", { className: "keysrow" }, [...[24, 23].filter((k) => !wheelKeys.querySelector(`[data-k="${k}"]`)), ...LOOSE].map((k) => button(KEYS[k], () => act(k), { id: "k-" + k, className: "pad", "data-k": k })))));
 }
 
 // ---------- Tuşlar ----------

@@ -139,19 +139,26 @@ input[type=range]:disabled { opacity: .45; }
 .wheel { display: block; width: 100%; overflow: visible; }
 #defs *, .body * { stroke: none; }
 .body .rim { fill: url(#g-rim); fill-rule: evenodd; stroke: #0c0c0d; stroke-width: 1; }
-.body .grip { fill: url(#g-grip); stroke: #141416; stroke-width: 1; }
+.body .grip { fill: url(#g-grip); fill-rule: evenodd; stroke: #141416; stroke-width: 1; }
 .body .shine { fill: none; stroke: #fff; stroke-opacity: .05; stroke-width: 7; }
 .body .shine.wide { stroke-width: 18; }
 .body .top12 { fill: #e02a2f; }
+.body.blue .top12 { fill: #2f55e8; }
 .body .plate { fill: url(#g-plate); fill-rule: evenodd; stroke: #4a4a4e; stroke-width: .8; }
+.body .plate.silver, .body.silver .plate { fill: url(#g-silver); stroke: #d0d0d4; }
+.body .bolt { fill: #1b1b1d; stroke: #55555a; stroke-width: .8; }
 .body .weave { fill: url(#g-weave); fill-rule: evenodd; }
+.body.silver .weave { display: none; }
 .body .pod { fill: #3a3a3e; stroke: #18181a; stroke-width: .8; }
 .body .hub { fill: #2a2a2d; stroke: #515156; stroke-width: .8; }
 .body .face { fill: url(#g-face); stroke: #111113; stroke-width: 1.6; }
 .body .bar { fill: url(#g-bar); }
+.body.plain .bar { fill: #55555b; }
 .body .badge12 { fill: #161617; }
 .body .mark, .body .glyph, .body .arrow { fill: var(--ink); stroke: none; pointer-events: none; }
 .body .well { fill: #0c0c0d; stroke: #55555a; stroke-width: .8; }
+.body .line { fill: none; stroke: var(--ink); stroke-width: .9; stroke-linejoin: round; }
+.body .key.on .line { stroke: var(--bg); }
 .body .led { fill: #ff3b41; }
 .body .hit { fill: transparent; stroke: none; }
 .body .lead { stroke: #6a6a70; stroke-width: .8; fill: none; }
@@ -166,6 +173,8 @@ input[type=range]:disabled { opacity: .45; }
 .key.on text { fill: var(--bg); }
 .body .key text { font-size: 9px; }
 .body .key .tag { font-size: 9.5px; }
+.body .key .mini { font-size: 7px; }
+.board .note { margin: 8px 0 0; color: var(--soft); font-size: 13px; line-height: 20px; }
 .body .key.on .tag { fill: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .body .key.on .lead { stroke: var(--ink); }
 .body .key.changed .tag { fill: var(--accent); }

@@ -1,4 +1,4 @@
-# Rampage V987 PC: V987 PACE direksiyon ayar programı
+# Rampage V987 PC (Unofficial): V987 PACE direksiyon ayar programı
 
 Rampage V987 PACE direksiyonunun telefondaki **Racing Wheel** ayar uygulamasının Windows için yapılmış, resmi olmayan PC portu. Dönüş açısı, force feedback, tuş atama ve pedal ayarlarını telefona gerek kalmadan bilgisayardan yaparsın. Ücretsiz, kurulum yok, tek dosya.
 
@@ -13,6 +13,7 @@ Rampage V987 PACE direksiyonunun telefondaki **Racing Wheel** ayar uygulamasın�
 - **Tuşlar:** Direksiyondaki tuşlara başka bir tuş, klavye tuşu veya fare tıklaması atar.
 - **Pedallar:** Gaz, fren ve debriyajın tepki eğrisini değiştirir.
 - **Test:** Direksiyon açısını, pedalları, vitesi ve bastığın tuşları canlı gösterir.
+- **Modele göre çizim:** Bağladığın direksiyonun kendi çizimi ve tuş yerleri görünür. V987, GT987, W270, XR1, 1080RS, G500, MWH-RSX, V995, PXN V10 ve V99 çizimleri var. Diğer modeller V987 çizimiyle açılır.
 
 ## Gerekenler
 
@@ -53,9 +54,9 @@ Evet, bu programla yapılır. Telefondaki uygulamanın direksiyon ayarları, tu�
 
 Telefondaki uygulamayı kapat ve ayarları bu programdan gönder. Program bir profili yükledikten sonra direksiyondan geri okuyup doğrular.
 
-### Bu bir sürücü (driver) mü?
+### Rampage V987 driver (sürücü) arıyorum, bu o mu?
 
-Hayır. Oyunların direksiyonu tanıması için bu programa gerek yok. Program yalnızca direksiyonun içindeki ayarları değiştirir. Ayarlar direksiyona yazılır, oyun oynarken programın açık olması gerekmez.
+Hayır, bu bir ayar programı. Oyunların direksiyonu tanıması için bu programa gerek yok. Program yalnızca direksiyonun içindeki ayarları değiştirir. Ayarlar direksiyona yazılır, oyun oynarken programın açık olması gerekmez.
 
 ### Direksiyon bağlanmıyor
 
