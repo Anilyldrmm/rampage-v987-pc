@@ -12,9 +12,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: AssemblyTitle("Direksiyon PC")]
-[assembly: AssemblyProduct("Direksiyon PC")]
-[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyTitle("Rampage V987 PC")]
+[assembly: AssemblyProduct("Rampage V987 PC")]
+[assembly: AssemblyVersion("2.1.0.0")]
 
 static class Program
 {
@@ -74,7 +74,7 @@ class MainWindow : Form
 
     public MainWindow()
     {
-        Text = "Direksiyon PC";
+        Text = "Rampage V987 PC";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor = Color.FromArgb(0x14, 0x14, 0x15);
         AutoScaleDimensions = new SizeF(96, 96);
@@ -161,7 +161,7 @@ class MainWindow : Form
         bool missing = ex is WebView2RuntimeNotFoundException;
         MessageBox.Show(this, missing
             ? "Bu bilgisayarda Microsoft Edge WebView2 kurulu değil.\n\nmicrosoft.com/webview2 adresinden \"Evergreen Runtime\" sürümünü kurup tekrar aç."
-            : "Uygulama açılamadı.\n\n" + ex.Message, "Direksiyon PC", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            : "Uygulama açılamadı.\n\n" + ex.Message, "Rampage V987 PC", MessageBoxButtons.OK, MessageBoxIcon.Error);
         Close();
     }
 

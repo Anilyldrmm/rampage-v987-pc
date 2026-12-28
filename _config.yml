@@ -1,0 +1,6 @@
+title: Rampage V987 PC
+description: Rampage V987 PACE direksiyon ayarlarını telefon yerine bilgisayardan yapan ücretsiz Windows programı. Racing Wheel uygulamasının resmi olmayan PC portu. Bluetooth gerekir.
+lang: tr
+plugins:
+  - jekyll-sitemap
+exclude: [ui, src, lib, derle.ps1, app.ico]

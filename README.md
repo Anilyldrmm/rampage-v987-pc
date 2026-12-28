@@ -1,16 +1,15 @@
-# Direksiyon PC
+# Rampage V987 PC: V987 PACE direksiyon ayar programı
 
-Rampage V987 PACE direksiyonunun ayarlarını telefon yerine bilgisayardan yapmanı sağlayan Windows uygulaması. Kurulum yok, tek dosya.
+Rampage V987 PACE direksiyonunun telefondaki **Racing Wheel** ayar uygulamasının Windows için yapılmış, resmi olmayan PC portu. Dönüş açısı, force feedback, tuş atama ve pedal ayarlarını telefona gerek kalmadan bilgisayardan yaparsın. Ücretsiz, kurulum yok, tek dosya.
 
-### [⬇ DireksiyonPC.exe indir](https://github.com/Anilyldrmm/direksiyon-pc/releases/latest/download/DireksiyonPC.exe)
+### [⬇ Rampage V987 PC'yi indir (Windows 10 / 11)](https://github.com/Anilyldrmm/rampage-v987-pc/releases/latest/download/RampageV987PC.exe)
 
-> [!IMPORTANT]
-> **Bilgisayarında Bluetooth olmalı ve açık olmalı.** Uygulama direksiyona ayarları USB kablosundan değil, Bluetooth üzerinden (Bluetooth Low Energy) gönderir. Direksiyon USB ile takılı olsa bile Bluetooth olmadan uygulama ona bağlanamaz. Masaüstü bilgisayarında Bluetooth yoksa Bluetooth 4.0 veya üstü bir USB alıcı tak.
+> **ÖNEMLİ: Bilgisayarında Bluetooth olmalı ve açık olmalı.** Program direksiyona ayarları USB kablosundan değil, Bluetooth üzerinden (Bluetooth Low Energy) gönderir. Direksiyon USB ile takılı olsa bile Bluetooth olmadan program ona bağlanamaz. Bilgisayarında Bluetooth yoksa Bluetooth 4.0 veya üstü bir USB alıcı tak.
 
 ## Neler yapar
 
-- **Oyunlar:** 15 hazır oyun ayarını tek tıkla direksiyona yükler. Kendi profillerini de kaydedebilirsin.
-- **Ayarlar:** Dönüş açısı, kuvvet, yay, sönümleme, sürtünme ve atalet.
+- **Oyunlar:** 15 hazır oyun ayarını tek tıkla direksiyona yükler: Assetto Corsa, Assetto Corsa Competizione, Euro Truck Simulator 2, Forza Horizon 5, F1 2020-2023, WRC, rFactor 2 ve diğerleri. Kendi profillerini de kaydedebilirsin.
+- **Ayarlar:** Dönüş açısı, kuvvet (force feedback), yay, sönümleme, sürtünme ve atalet.
 - **Tuşlar:** Direksiyondaki tuşlara başka bir tuş, klavye tuşu veya fare tıklaması atar.
 - **Pedallar:** Gaz, fren ve debriyajın tepki eğrisini değiştirir.
 - **Test:** Direksiyon açısını, pedalları, vitesi ve bastığın tuşları canlı gösterir.
@@ -20,27 +19,45 @@ Rampage V987 PACE direksiyonunun ayarlarını telefon yerine bilgisayardan yapma
 - Windows 10 veya 11 (64 bit)
 - Bluetooth 4.0 veya üstü (Bluetooth Low Energy destekli)
 - Rampage V987 PACE direksiyon
-- Microsoft Edge WebView2 Runtime. Windows 11'de hazır gelir. Uygulama açılmazsa [Microsoft'un sayfasından](https://developer.microsoft.com/microsoft-edge/webview2/) kur.
+- Microsoft Edge WebView2 Runtime. Windows 11'de hazır gelir. Program açılmazsa [Microsoft'un sayfasından](https://developer.microsoft.com/microsoft-edge/webview2/) kur.
 
-Uygulama yalnızca V987 PACE ile denendi.
+Program yalnızca V987 PACE ile denendi.
 
 ## Kullanım
 
 1. Direksiyonu güce ve USB ile bilgisayara tak.
 2. Bilgisayarın Bluetooth'unu aç. Windows'un Bluetooth ayarlarından eşleştirme yapman gerekmez.
 3. Telefondaki direksiyon uygulaması bağlıysa kapat. Direksiyon aynı anda tek cihaza bağlanır.
-4. `DireksiyonPC.exe` dosyasını aç. Uygulama direksiyonu bulup kendisi bağlanır.
+4. `RampageV987PC.exe` dosyasını aç. Program direksiyonu bulup kendisi bağlanır.
 
 Windows ilk açılışta "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir, çünkü dosya dijital olarak imzalı değil. Devam etmek için **Ek bilgi**, ardından **Yine de çalıştır** seçeneğine tıkla.
 
 Profillerin, exe ile aynı klasördeki `DireksiyonPC-profiller.json` dosyasında durur. Başka bilgisayara geçerken iki dosyayı birlikte taşı.
 
-## Bağlanmıyorsa
+## Sık sorulanlar
+
+### Rampage V987 ayarları bilgisayardan yapılır mı?
+
+Evet, bu programla yapılır. Telefondaki uygulamanın direksiyon ayarları, tuş atama, pedal eğrisi ve test ekranı burada da var.
+
+### Telefondaki uygulama ayar gönderirken takılıyor, ne yapabilirim?
+
+Telefondaki uygulamayı kapat ve ayarları bu programdan gönder. Program bir profili yükledikten sonra direksiyondan geri okuyup doğrular.
+
+### Bu bir sürücü (driver) mü?
+
+Hayır. Oyunların direksiyonu tanıması için bu programa gerek yok. Program yalnızca direksiyonun içindeki ayarları değiştirir. Ayarlar direksiyona yazılır, oyun oynarken programın açık olması gerekmez.
+
+### Direksiyon bağlanmıyor
 
 - Bilgisayarın Bluetooth'unun açık olduğuna bak.
 - Telefondaki uygulamayı tamamen kapat.
 - Direksiyonun fişini çekip yeniden tak.
 - Bluetooth alıcısını direksiyona yakın bir USB girişine tak.
+
+## English
+
+Unofficial Windows PC port of the **Racing Wheel** mobile app for the **Rampage V987 PACE** force feedback steering wheel. Change rotation angle, force feedback, button mapping and pedal curves from your PC, load game presets, and test every input live. **Your PC must have Bluetooth (BLE) turned on**, because settings are sent over Bluetooth, not USB. The interface is in Turkish. [Download RampageV987PC.exe](https://github.com/Anilyldrmm/rampage-v987-pc/releases/latest/download/RampageV987PC.exe).
 
 ## Kaynaktan derleme
 
@@ -52,4 +69,4 @@ powershell -ExecutionPolicy Bypass -File derle.ps1
 
 ## Not
 
-Bu proje Rampage'in resmi uygulaması değildir. Marka adları, oyun adları ve oyun görselleri sahiplerine aittir. `lib` klasöründeki WebView2 dosyaları Microsoft'a aittir ve [kendi lisansıyla](lib/WebView2-LICENSE.txt) dağıtılır.
+Bu proje Rampage'in veya PXN'in resmi uygulaması değildir. Marka adları, oyun adları ve oyun görselleri sahiplerine aittir. `lib` klasöründeki WebView2 dosyaları Microsoft'a aittir ve [kendi lisansıyla](https://github.com/Anilyldrmm/rampage-v987-pc/blob/main/lib/WebView2-LICENSE.txt) dağıtılır.

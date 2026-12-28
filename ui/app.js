@@ -322,7 +322,7 @@ function renderDevices() {
 }
 $("about").onclick = () => {
   const d = $("dialog");
-  d.replaceChildren(h("h2", {}, "Direksiyon PC 2.0"), h("p", {}, "PXN tabanlı Bluetooth direksiyonlar için bağımsız ayar uygulaması. Rampage V987 ile denendi. PXN, Rampage veya oyun yapımcılarıyla bir bağı yoktur."),
+  d.replaceChildren(h("h2", {}, "Rampage V987 PC 2.1"), h("p", {}, "PXN tabanlı Bluetooth direksiyonlar için bağımsız ayar uygulaması. Rampage V987 ile denendi. PXN, Rampage veya oyun yapımcılarıyla bir bağı yoktur."),
     h("p", {}, "Profillerin, exe dosyasının yanındaki DireksiyonPC-profiller.json dosyasında durur. Başka bilgisayara geçerken ikisini birlikte kopyala."),
     h("p", {}, "Microsoft Edge WebView2 bileşenini içerir, © Microsoft Corporation. Oyun adları ve kapakları sahiplerine aittir."),
     h("div", { className: "actions" }, button("Kapat", () => d.close())));
