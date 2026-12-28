@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direksiyon PC</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg id="defs" width="0" height="0" aria-hidden="true"><defs>
+  <linearGradient id="g-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b3f"/><stop offset=".5" stop-color="#2a2a2d"/><stop offset="1" stop-color="#303033"/></linearGradient>
+  <linearGradient id="g-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38383a"/><stop offset="1" stop-color="#242426"/></linearGradient>
+  <linearGradient id="g-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38383b"/><stop offset="1" stop-color="#47474b"/></linearGradient>
+  <linearGradient id="g-bar"><stop offset="0" stop-color="#4fae3c"/><stop offset=".35" stop-color="#e0cf2e"/><stop offset=".65" stop-color="#e8a52a"/><stop offset="1" stop-color="#e2622b"/></linearGradient>
+  <pattern id="g-grip" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#313134"/><circle cx="1" cy="1" r=".8" fill="#1f1f21"/><circle cx="3" cy="3" r=".8" fill="#1f1f21"/></pattern>
+  <pattern id="g-weave" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h4v3H0zM4 3h4v3H4z" fill="#000" fill-opacity=".28"/></pattern>
+</defs></svg>
+<aside>
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 13h6M14.5 13h6M12 15.5V21"/><circle cx="12" cy="13" r="2.5"/><path class="stripe" d="M12 1.5v3"/></svg>Direksiyon</div>
+  <nav id="nav" aria-label="Sayfalar"></nav>
+  <div id="link"></div>
+  <button id="about" class="quiet">Hakkında</button>
+</aside>
+<main id="page" tabindex="-1"></main>
+<div id="toast" role="status"></div>
+<dialog id="dialog"></dialog>
+<script src="profiles.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
