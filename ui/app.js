@@ -146,7 +146,8 @@ function dropWheel() {
 async function onConnected(rest) {
   const [addr, p, name] = split(rest, 3);
   props = p;
-  wheelName = (name || "").trim() || "Direksiyon";
+  const model = (name || "").trim();
+  wheelName = model || "Direksiyon";
   const w = (lastWheel = new Wheel(async (b) => tell("w " + hexOf(b))));
   pending = w;
   linkNote = "Ayarlar okunuyor";
@@ -158,7 +159,7 @@ async function onConnected(rest) {
     wheel = w;
     link = "on";
     data.last = addr;
-    data.model = wheelName;
+    if (model) data.model = model;
     save();
     backup();
     say(wheelName + " bağlandı", "ok");
@@ -498,8 +499,8 @@ function keyGroup(k, act, ...parts) {
 }
 const keyNode = (k, x, y, r, text, act) => keyGroup(k, act, s("circle", { cx: x, cy: y, r }), s("text", { x, y: y + r / 14 }, text));
 const GLYPHS = { 0: "M-3.2-3H.8V.4H-3.200ZM-.8 .400V3H3.200V-.4H.800", 3: "M-3-2.200H3M-3 0H3M-3 2.200H3", 16: "M-3.400 .2L0-3L3.400 .2M-2.300-.4V3H2.300V-.4", 17: "M0 1V-3M-1.600-1.600L0-3.200L1.600-1.600M-3 .6V2.800H3V.6" };
-// Bağlı olan, yoksa en son bağlanan direksiyon. Çizimi olmayan model V987 kasasıyla, amblemsiz görünür.
-const modelName = () => wheelName || data.model || "FFB WHEEL PACE V987";
+// En son bağlanan direksiyon. Çizimi olmayan model V987 kasasıyla, amblemsiz görünür.
+const modelName = () => (typeof data.model === "string" && data.model) || "FFB WHEEL PACE V987";
 const modelOf = () => MODELS.find((m) => m.name.test(modelName()));
 function wheelBody(act, spin) {
   const model = modelOf() || { body: "v987", look: "plain" }, b = BODIES[model.body];
