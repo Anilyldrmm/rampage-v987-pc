@@ -101,10 +101,16 @@ class MainWindow : Form
     async Task Start()
     {
         Directory.CreateDirectory(Program.LocalDir);
-        var loader = Path.Combine(Program.LocalDir, "WebView2Loader.dll");
-        try { File.WriteAllBytes(loader, Program.Resource("lib/WebView2Loader.dll")); }
-        catch (IOException) { if (!File.Exists(loader)) throw; }
-        CoreWebView2Environment.SetLoaderDllFolderPath(Program.LocalDir);
+        // Store paketinde yükleyici exe'nin yanında gelir; tek dosyalık sürümde AppData'ya çıkarılır.
+        var loaderDir = Path.GetDirectoryName(Application.ExecutablePath);
+        if (!File.Exists(Path.Combine(loaderDir, "WebView2Loader.dll")))
+        {
+            loaderDir = Program.LocalDir;
+            var loader = Path.Combine(loaderDir, "WebView2Loader.dll");
+            try { File.WriteAllBytes(loader, Program.Resource("lib/WebView2Loader.dll")); }
+            catch (IOException) { if (!File.Exists(loader)) throw; }
+        }
+        CoreWebView2Environment.SetLoaderDllFolderPath(loaderDir);
         var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.LocalDir, "WebView2"));
         await view.EnsureCoreWebView2Async(env);
         var core = view.CoreWebView2;

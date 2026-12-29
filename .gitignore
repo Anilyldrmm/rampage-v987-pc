@@ -1,2 +1,4 @@
 *.exe
 DireksiyonPC-profiller.json*
+*.msix
+*.msixupload

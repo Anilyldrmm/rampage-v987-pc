@@ -1,0 +1,61 @@
+name: MSIX
+on:
+  workflow_dispatch:
+  push:
+    paths: ['src/**', 'ui/**', 'lib/**', 'msix/**', 'app.ico', '*.ps1', '.github/workflows/msix.yml']
+permissions:
+  contents: read
+jobs:
+  paket:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketle
+        run: .\paketle.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RampageV987PC-msix
+          path: |
+            RampageV987PC.msix
+            RampageV987PC.msixupload
+          if-no-files-found: error
+      # Yalnızca bu makinede geçerli bir sertifikayla kurar, uygulamanın açıldığına bakar.
+      - name: Kur ve aç
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $test = "$env:RUNNER_TEMP\test.msix"
+          Copy-Item RampageV987PC.msix $test
+          $pub = ([xml](Get-Content msix\AppxManifest.xml -Encoding UTF8)).Package.Identity.Publisher
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $pub -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
+          Export-Certificate $cert "$env:RUNNER_TEMP\test.cer" | Out-Null
+          Import-Certificate "$env:RUNNER_TEMP\test.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Select-Object -Last 1
+          & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint $test
+          if ($LASTEXITCODE) { throw 'test imzası atılamadı' }
+          Add-AppxPackage $test
+          $pkg = Get-AppxPackage RampageV987PC
+          $pkg | Format-List Name, Version, Architecture, InstallLocation, Status
+          Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!App"
+          Start-Sleep 25
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object Drawing.Bitmap $b.Width, $b.Height
+          [Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\ekran.png")
+          $app = Get-Process RampageV987PC -ErrorAction SilentlyContinue
+          if (-not $app) { throw 'uygulama açık kalmadı' }
+          $app | Format-List Id, MainWindowTitle, Path
+          $app.Modules | Where-Object ModuleName -like '*WebView2*' | Format-List ModuleName, FileName
+          $web = Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Where-Object ParentProcessId -eq $app.Id
+          if (-not $web) { throw 'arayüz (WebView2) açılmadı' }
+          $data = "$env:LOCALAPPDATA\Packages\$($pkg.PackageFamilyName)\LocalCache\Local\DireksiyonPC"
+          Get-ChildItem $data -ErrorAction SilentlyContinue | Format-Table Name, Length
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekran
+          path: ekran.png
