@@ -31,8 +31,8 @@ jobs:
           Copy-Item RampageV987PC.msix $test
           $pub = ([xml](Get-Content msix\AppxManifest.xml -Encoding UTF8)).Package.Identity.Publisher
           $cert = New-SelfSignedCertificate -Type Custom -Subject $pub -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension '2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}'
-          Export-Certificate $cert "$env:RUNNER_TEMP\test.cer" | Out-Null
-          Import-Certificate "$env:RUNNER_TEMP\test.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Export-Certificate -Cert $cert -FilePath "$env:RUNNER_TEMP\test.cer" | Out-Null
+          Import-Certificate -FilePath "$env:RUNNER_TEMP\test.cer" -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
           $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Select-Object -Last 1
           & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint $test
           if ($LASTEXITCODE) { throw 'test imzası atılamadı' }
@@ -54,8 +54,23 @@ jobs:
           if (-not $web) { throw 'arayüz (WebView2) açılmadı' }
           $data = "$env:LOCALAPPDATA\Packages\$($pkg.PackageFamilyName)\LocalCache\Local\DireksiyonPC"
           Get-ChildItem $data -ErrorAction SilentlyContinue | Format-Table Name, Length
+          Stop-Process $app.Id
+          Remove-AppxPackage $pkg.PackageFullName
+      # Microsoft'un Store ön denetimi.
+      - name: Store ön denetimi
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          $kit = "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.exe"
+          & $kit reset
+          & $kit test -appxpackagepath "$env:RUNNER_TEMP\test.msix" -reportoutputpath "$PWD\denetim.xml"
+          $r = [xml](Get-Content denetim.xml -Encoding UTF8)
+          "GENEL: $($r.REPORT.OVERALL_RESULT)"
+          $r.SelectNodes('//TEST') | ForEach-Object { "$($_.RESULT.InnerText.Trim()) | $($_.NAME) | $(($_.MESSAGES.MESSAGE | ForEach-Object { $_.TEXT }) -join ' ; ')" }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ekran
-          path: ekran.png
+          name: test
+          path: |
+            ekran.png
+            denetim.xml
